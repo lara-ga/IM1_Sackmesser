@@ -125,9 +125,11 @@ p {
     font-family: var(--paragraph-font);
     color: var(--text-color-light);
     font-size: 20px;
-
 }
 
+a-link {
+    color: var(--color-primary);
+}
 
 
 /*Navigation*/
@@ -339,6 +341,12 @@ p {
         color: var(--text-color-dark);
     }
 
+    .section-spalten-funtionen {
+        display: flex;
+        gap: 40px;
+        justify-content: space-between;
+    }
+
     .section-funktionen {
         margin-bottom: 50px; /*Abstand zwischen "Vom ersten Schnitt..." zu ""SCHNEIDEN & BEA... */
     }
@@ -393,11 +401,25 @@ span.werkzeug-nummer {
 }
 
 
+/*ÜBER MICH & IMPRESSUM*/
+#linie-impressum {
+    margin: 40px 100px;
+}
+
+.impressum {
+    padding: 0 100px;
+}
+
+
 /*KONTAKT.HTML*/
         form {
         display: flex;
         flex-direction: column;
 }
+
+
+
+
 
 
 
