@@ -9,12 +9,13 @@
     <meta name="description" content="Das schweizer Sackmesser">
 
     <!--Favicon-->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 
-
+    <!--CSS einbinden-->
     <link rel="stylesheet" href="css/style.css">
+
+    <!--Seitentitel neben Favicon-->
     <title>Sackmesser</title>
 </head>
 <body>
@@ -45,11 +46,11 @@
                         Schweizer<br>
                         Sackmesser</h1>
                     <p class="fliesstext-h1">HUNTSMAN</p>
-                    <button class="button-detail">zu den Produktdetails ↓</button>
+                    <a href="#produktdetails" class="button-detail">zu den Produktdetails ↓</a>
                 </div>
 
                 <div class="hero-image">
-                    <img src="../img/huntsman-1.webp" alt="Schweizer Sackmesser Victorinox Huntsman ausgeklappt">
+                    <img src="img/huntsman-1.webp" alt="Schweizer Sackmesser Victorinox Huntsman ausgeklappt">
                 </div>
             </div>
         </section>
@@ -74,10 +75,192 @@
 
             </div>
         </section>
-        <section>
-            <h2>
-                Produktdetails
-            </h2>
+        <section class="section-produktdetails" id="produktdetails">
+            <div>
+                <h2>
+                    Produktdetails
+                </h2>
+                <h3>Kompakt im Gepäck.<br>
+                    Vielseitig im Einsatz.</h3>
+                <hr class="linie-rot">
+                <p>Entwickelt für unterwegs.</p>
+            </div>
+
+            <div>
+                <details>
+                    <summary>Wieso ist das Huntsman so beliebt?</summary>
+                    <p>Mit gerade einmal 97 Gramm Gewicht passt das Victorinox Huntsman in jede Hosentasche und hält dennoch 15 vielseitige Werkzeuge für das Unerwartete bereit.</p>
+
+                    <p>Ob kraftvolle Schnitte mit der grossen Klinge, präzise Schnitzarbeiten, das Zerteilen von Ästen mit der Holzsäge oder feine Handgriffe mit der Schere: Gefertigt aus erstklassigem, rostfreiem Stahl, trotzt dieses Messer selbst den anspruchsvollsten Bedingungen.</p>
+
+                    <p>Es verkörpert zeitlose Schweizer Expertise, die ikonisches Design mit kompromissloser Funktionalität verbindet, abgesichert durch ein lebenslanges Qualitätsversprechen.</p>
+                </details>
+            </div>
+        </section>
+
+        <article class="article-funktionen">
+            <section class="section-funktionen">
+                <h2>15 Funktionen</h2>
+                <p>Vom ersten Schnitt bis zum letzten Handgriff, alles dabei!</p>
+            </section>
+
+            <!-- Spalte 1 links -->
+            <div class="funktionen-spalte">
+                <h3 class="schrift-negativ">SCHNEIDEN & BEARBEITEN</h3>
+                <hr class="spalte-linie">
+
+                <div class="werkzeug-liste">
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">01</span>
+                        <div class="werkzeug-info">
+                            <h5>Klinge, gross</h5>
+                            <p>Für kräftige, präzise Schnitte.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">02</span>
+                        <div class="werkzeug-info">
+                            <h5>Klinge, klein</h5>
+                            <p>Für feine Detailarbeiten.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">03</span>
+                        <div class="werkzeug-info">
+                            <h5>Holzsäge</h5>
+                            <p>Für kräftige, präzise Schnitte.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">04</span>
+                        <div class="werkzeug-info">
+                            <h5>Schere</h5>
+                            <p>Präzises Schneiden von Papier oder Stoff.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">05</span>
+                        <div class="werkzeug-info">
+                            <h5>Stech-Bohr-Nähahle</h5>
+                            <p>Zum Durchstechen von Leder und Holz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Spalte 2 mitte -->
+            <div class="funktionen-spalte">
+                <h3 class="schrift-negativ">ÖFFNEN & SCHRAUBEN</h3>
+                <hr class="spalte-linie">
+
+                <div class="werkzeug-liste">
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">06</span>
+                        <div class="werkzeug-info">
+                            <h5>Kapselheber</h5>
+                            <p>Öffnet Kronkorken mühelos.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">07</span>
+                        <div class="werkzeug-info">
+                            <h5>Dosenöffner</h5>
+                            <p>Zuverlässiger Hebelöffner für Konserven.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">08</span>
+                        <div class="werkzeug-info">
+                            <h5>Schraubendreher 6 mm</h5>
+                            <p>Für grosse Schlitzschrauben und zum Hebeln.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">09</span>
+                        <div class="werkzeug-info">
+                            <h5>Schraubendreher 3 mm</h5>
+                            <p>Für kleine Schlitzschrauben an Geräten.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">10</span>
+                        <div class="werkzeug-info">
+                            <h5>Drahtabisolierer</h5>
+                            <p>Praktische Kerbe zum Abmanteln von Kabeln.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spalte 3 rechts -->
+            <div class="funktionen-spalte">
+                <h3 class="schrift-negativ">KLEINE HELFER</h3>
+                <hr class="spalte-linie">
+
+                <div class="werkzeug-liste">
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">11</span>
+                        <div class="werkzeug-info">
+                            <h5>Korkenzieher</h5>
+                            <p>Entkorkt Weinflaschen sauber und ohne Bruch.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">12</span>
+                        <div class="werkzeug-info">
+                            <h5>Mehrzweckhaken</h5>
+                            <p>Trägt Pakete und Schnüre schmerzfrei.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">13</span>
+                        <div class="werkzeug-info">
+                            <h5>Pinzette</h5>
+                            <p>Greift Splitter, Dornen und feine Teile.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">14</span>
+                        <div class="werkzeug-info">
+                            <h5>Zahnstocher</h5>
+                            <p>Wiederverwendbarer Helfer in der Griffschale.</p>
+                        </div>
+                    </div>
+
+                    <div class="werkzeug-item">
+                        <span class="werkzeug-nummer">15</span>
+                        <div class="werkzeug-info">
+                            <h5>Ring</h5>
+                            <p>Zur Befestigung am Schlüsselbund.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <section class="section-ready">
+            <div>
+                <h2>Bereit, wenn du es bist.</h2>
+                <p>Schweizer Vielseitigkeit für unterwegs.</p>
+            </div>
+            <div>
+                <img id="sackmesser-ready" src="img/huntsman-2.webp" alt="Sackmesser Huntsman">
+            </div>
         </section>
     </main>
 

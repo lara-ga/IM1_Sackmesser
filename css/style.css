@@ -11,6 +11,9 @@
 }
 
 :root {
+    /*Scrolling*/
+    croll-behavior: smooth; /* Lässt die Seite beim Klick sanft nach unten gleiten, statt zu springen */
+
     /*Farben*/
     --color-primary: #C8102E;
     --color-primary-hover: #8A0C20;
@@ -24,22 +27,36 @@
     --text-color-light: #1C1C1C;
     --text-color-dark: #F4F4F6;
     --text-color-muted: #71717A;
+    --text-color-white: #F4F4F6;
 
     /*Schriften*/
     --titel-font: "Schibsted Grotesk", "Inter", sans-serif;
     --paragraph-font: "IBM Plex Sans", "Inter", sans-serif;
 
     /*Layout Breite*/
-    --global-max-width:80vw;
+    --global-max-width:80vw; /*vw = Viewport Width (Breite des sichtbaren Browserfensters)*/
 }
 
 [data-theme="dark"] {
-
+    --color-primary: #C8102E; /*bleibt*/
+    --color-primary-hover: #8A0C20; /*bleibt*/
+    --color-primary-contrast: #FFFFFF; /*bleibt*/
+    --background-light: #121417;
+    --background-dark: #F4F4F6;
+    --header-light: #1C1C1C; /*bleibt*/
+    --header-text-color: #FFFFFF; /*bleibt*/
+    --footer-light: #C8102E;/*bleibt*/
+    --footer-text-color: #FFFFFF; /*bleibt*/
+    --text-color-light: #F4F4F6;
+    --text-color-dark: #1C1C1C;
+    --text-color-muted: #71717A; /*bleibt*/
+    --text-color-white: #F4F4F6; /*bleibt*/
 }
 
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box; /*definiert, dass alle Paddings & Border etc im Attribut einschliessen und es so die max. Width/Height bleibt und nicht noch das Padding oben drauf gerechnet wird*/
 }
 
 .container {
@@ -54,76 +71,16 @@ body {
 
 header {
     background-color: var(--header-light);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid;
+    border-color: var(--background-dark);
 }
 
-.hauptnav {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 40px;
-    max-width: var(--global-max-width);
-    margin: auto;
-    font-family: var(--titel-font);
-
-    img {
-        width: 100px;
-        /* transform: rotate(90deg);  Logo um 90 Grad drehen*/
-    }
-
-    ul {
-        list-style: none;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 20px;
-
-
-        li a {
-            color: var(--color-primary-contrast);
-            text-decoration: none;        /* Entfernt den Unterstrich */
-        }
-
-        li a:hover {
-            color: var(--text-color-muted);
-
-        }
-    }
-}
-
-.hero-section {
-    width: 100%;
-    padding: 60px 20px;
-    overflow: hidden; /* Verhindert horizontales Scrollen bei grossen Screens */
-
-    .hero-container {
-        max-width: var(--global-max-width);
-        margin: 0 auto;
-        display: flex;
-        align-items: center; /* Vertikal zentriert */
-        justify-content: space-between;
-    }
-
-    .hero-text {
-        flex: 1; /*lässt das Flexelement wachsen & schrumpfen*/
-        z-index: 1;
-        display: block;
-        margin-bottom: 0.5rem;
-    }
-
-    .hero-image {
-        flex: 1; /*lässt das Flexelement wachsen & schrumpfen*/
-        z-index: 2;
-        margin-left: -120px;
-    }
-
-    .hero-image img {
-        width: 100%;
-        max-width: 600px;
-        height: auto;
-        display: block;
-    }
+main {
+    background-color: var(--background-light);
+    margin: 0 auto;
 }
 
 /*Schriften definieren*/
@@ -133,7 +90,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-    font-size: 120px;
+    font-size: clamp(3rem, 8vw, 120px);  /* clamp(MINIMUM, IDEAL-WERT, MAXIMUM) → so skaliert  sich die Schrift mit*/
     font-weight: 900; /*Black*/
     text-transform: uppercase; /*alles in CAPS*/
     line-height: 0.9; /*Zeilenabstand*/
@@ -171,18 +128,88 @@ p {
 
 }
 
-.fliesstext-h1 {
-    font-size: 48px;
-    font-weight: 200; /*Extra-Light*/
 
+
+/*Navigation*/
+.hauptnav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 100px;
+    font-family: var(--titel-font);
+
+    img {
+        width: 100px;
+        /* transform: rotate(90deg);  Logo um 90 Grad drehen*/
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+
+
+        li a {
+            color: var(--color-primary-contrast);
+            text-decoration: none;        /* Entfernt den Unterstrich */
+        }
+
+        li a:hover {
+            color: var(--text-color-muted);
+
+        }
+    }
 }
 
-main {
-    background-color: var(--background-light);
-    max-width: var(--global-max-width);
-    margin: 0 auto;
+
+
+/*Hero Section mit Titel und Sackmesser Bild*/
+.hero-section {
+    width: 100%;
+    padding: 60px 100px;
+    overflow: hidden; /* Verhindert horizontales Scrollen bei grossen Screens */
+
+    .hero-container {
+        margin: 0 auto;
+        display: flex;
+        align-items: center; /* Vertikal zentriert */
+        justify-content: space-between;
+    }
+
+    .hero-text {
+        flex: 1; /*lässt das Flexelement wachsen & schrumpfen*/
+        z-index: 1;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-image {
+        flex: 1; /*lässt das Flexelement wachsen & schrumpfen*/
+        z-index: 2;
+        margin-left: -120px;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        display: block;
+    }
+
+    /*Untertitel Huntsman in Hero*/
+    .fliesstext-h1 {
+        font-size: 48px;
+        font-weight: 200; /*Extra-Light*/
+        padding-bottom: 40px;
+    }
 }
 
+
+/*Button definieren*/
 .button-detail {
     padding: 15px;
     border: none;
@@ -192,31 +219,40 @@ main {
     font-family: var(--paragraph-font);
     font-weight: 100;
     font-size: 18px;
+    text-decoration: none;
 }
 
 .button-detail:hover {
     background-color: var(--color-primary-hover);
 }
 
+.linie-rot {
+    border: none;
+    height: 2px;
+    height: 2px;
+    background-color: var(--color-primary);
+    margin: 20px 0;
+}
+
+
+
+/*INDEX.HTML*/
+/*Roter Banner mit 3 Texten*/
 .spezifikationen-banner {
     background-color: var(--color-primary);
     width: 100%;
     padding: 50px 40px;
 
     .spezifikationen-container {
-        max-width: var(--global-max-width);
         margin: 0 auto;
         display: flex;
         justify-content: space-around; /* Verteilt die 3 Elemente gleichmässig */
         align-items: center;
-        gap: 30px;
-        margin: 0 auto;
-        max-width: var(--global-max-width);
+        gap: 30px; /*Abstand zwischen den Elementen*/
 
         h2, h4 {
             color: var(--color-primary-contrast);
         }
-
     }
 
     .spezifikationen-text {
@@ -231,24 +267,147 @@ main {
     }
 }
 
-.linie-rot {
-    border: none;
-    height: 2px;
-    height: 2px;
-    background-color: var(--color-primary);
-    margin: 20px 0;
-}
-
-form {
+/*Produktdetails mit aufklappbaren Inhalten*/
+.section-produktdetails {
+    max-width: var(--global-max-width);
+    width: 100%;
+    padding: 50px 100px;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    summary { /*Inhalt von hier: https://css-tricks.com/using-styling-the-details-element/*/
+        font-family: var(--titel-font);
+        color: var(--text-color-light);
+        font-size: 30px;
+        font-weight: 500; /*Medium*/
+
+        position: relative;         /* Pin the custom marker to the container */
+        anchor-name: --summary;  /* Register summary as an anchor element */
+
+        &::marker {
+            content: "";
+        }
+        &::before,
+        &::after { /*Dropdown Pfeil*/
+            /*Dimensionen*/
+            content: "";
+            border-block-start: 3px var(--color-primary);
+            height: 0;
+            width: 1rem;
+
+            /* Positions the lines */
+            inset-block-start: 50%;
+            inset-inline-end: 0;
+
+            /* Anchor the shape to the summary */
+            position: absolute;
+            position-anchor: --summary;
+            position-area: top right;
+        }
+
+        /* Rotate just the ::after line to create a "+"" shape */
+        &::after {
+            transform: rotate(90deg);
+            transform-origin: 50%;
+        }
+    }
+
+    /* Rotate the line when open */
+    details[open] summary::after {
+        transform: rotate(0deg);
+    }
+
+    details, open {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-block-end: 1px solid #000;
+        margin-block: .5rem;
+        padding-block: .5rem;
+    }
+    }
+
+/*schwarzer Banner - 15 Funktionen*/
+.article-funktionen {
+    background-color: var(--background-dark);
+    color: var(--text-color-dark);
+    width: 100%;
+    padding: 40px 100px;
+
+    h2, h3, h4, h5, p {
+        color: var(--text-color-dark);
+    }
+
+    .section-funktionen {
+        margin-bottom: 50px; /*Abstand zwischen "Vom ersten Schnitt..." zu ""SCHNEIDEN & BEA... */
+    }
+
+    .werkzeug-item {
+        display: flex;
+        justify-content: flex-start; /*bringt Zahl und Titel&Fliesstext nebeneinander*/
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+    .funktionen-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 Spalten nebeneinander mit gleicher Breite */
+        gap: 40px;                            /* Abstand zwischen den 3 Spalten */
+        align-items: start;                   /* Sorgt dafür, dass alle oben auf gleicher Höhe starten */
+    }
 }
 
+span.werkzeug-nummer {
+    background-color: var(--color-primary);
+    color: var(--text-color-white);
+    font-family: var(--paragraph-font);
+    padding: 10px;
+    margin-right: 20px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center; /*mittige Ausrichtung auf der Hoch*/
+    align-items: center; /*mittige Ausirchtung Quer*/
+}
+
+.section-ready {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 100px;
+    margin: auto;
+
+    #sackmesser-ready {
+        width: 15vw;
+    }
+
+    .funktionen-spalte {
+       color: var(--text-color-light);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /*3 Spalten nebeneinander & gleiche Breite*/
+        gap: 40px;
+        align-items: start;
+    }
+}
+
+
+/*KONTAKT.HTML*/
+        form {
+        display: flex;
+        flex-direction: column;
+}
+
+
+
+/*FOOTER*/
 footer {
     background-color: var(--footer-light);
-    padding: 20px 40px;
+    padding: 40px 100px;
     color: var(--color-primary-contrast);
     font-family: var(--titel-font);
+    margin-top: 100px;
 
     .footer-content {
         display: flex;
@@ -256,7 +415,6 @@ footer {
         justify-content: space-between;
         align-items: center;
         margin: 0 auto;
-        max-width: var(--global-max-width);
 
 
         p, a {
