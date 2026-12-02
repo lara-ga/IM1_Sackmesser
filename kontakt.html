@@ -32,7 +32,7 @@
                 <a href="lara-impressum.html">ÜBER MICH</a>
             </li>
             <li>
-                <a href="kontakt.html">KONTAKT</a>
+                <a class="active" href="kontakt.html">KONTAKT</a>
             </li>
 
         </ul>
@@ -40,17 +40,17 @@
 </header>
 <main>
     <section class="hero-section">
-        <div class="hero-container">
+        <div class="hero-container-kontakt">
             <div class="hero-text">
                 <h1>Schreib mir!</h1>
                 <p>Du hast eine Frage, eine Idee oder möchtest mit mir zusammenarbeiten?
                     Ich freue mich auf deine Nachricht.</p>
                 <p>Direkt per E-Mail:</p>
-                <a class="a-link" href="lara.galliker@students.fhgr.ch">lara.galliker@students.fhgr.ch</a>
+                <a class="a-link" href="mailto:lara.galliker@students.fhgr.ch">lara.galliker@students.fhgr.ch</a>
                 <p>oder via <a class="a-link" href="https://www.linkedin.com/in/lara-galliker/" target="_blank">LinkedIn</a></p>
             </div>
 
-            <div>
+            <div class="kontaktformular">
                 <form action="/kontakt-senden" method="POST" class="kontaktformular">
                     <div class="feld">
                         <label for="vorname">Vorname *</label>
@@ -96,10 +96,10 @@
                     </div>
 
                     <div>
-                        <p>Deine Angaben werden nur zur Bearbeitung deiner Anfrage verwendet.</p>
+                        <p class="datenschutz-hinweis">Deine Angaben werden nur zur Bearbeitung deiner Anfrage verwendet.</p>
                     </div>
 
-                    <button type="submit">Senden</button>
+                    <button class="button-detail" type="submit">Senden</button>
                 </form>
 
             </div>
