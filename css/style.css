@@ -43,7 +43,7 @@
     --color-primary-contrast: #FFFFFF; /*bleibt*/
     --background-light: #121417;
     --background-dark: #F4F4F6;
-    --header-light: #1C1C1C; /*bleibt*/
+    --header-light: #121417; /*bleibt*/
     --header-text-color: #FFFFFF; /*bleibt*/
     --footer-light: #C8102E;/*bleibt*/
     --footer-text-color: #FFFFFF; /*bleibt*/
@@ -127,8 +127,14 @@ p {
     font-size: 20px;
 }
 
-a-link {
+.a-link {
     color: var(--color-primary);
+    font-family: var(--paragraph-font);
+    font-size: 20px;
+}
+
+.a-link:hover {
+    color: var(--color-primary-hover);
 }
 
 
@@ -408,13 +414,24 @@ span.werkzeug-nummer {
 
 .impressum {
     padding: 0 100px;
+    margin: 40px 0;
+}
+
+.impressum-grid {
+    display: grid;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /*3 Spalten nebeneinander & gleiche Breite*/
+    gap: 40px;
+    align-items: start;
 }
 
 
+
 /*KONTAKT.HTML*/
-        form {
-        display: flex;
-        flex-direction: column;
+form {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--paragraph-font);
 }
 
 
@@ -454,8 +471,12 @@ footer {
     padding: 15px;
     border: none;
     border-radius: 30px;
-    background: var(--background-dark);
+    background: var(--header-light);
     color: var(--color-primary-contrast);
     font-family: var(--paragraph-font);
     font-size: 18px;
+}
+
+#toggle-theme:hover {
+    background: var(--text-color-muted);
 }
