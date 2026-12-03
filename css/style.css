@@ -33,6 +33,9 @@
 
     /*Layout Breite*/
     --global-max-width:80vw; /*vw = Viewport Width (Breite des sichtbaren Browserfensters)*/
+
+    /*Grösse Mobile*/
+    --max-width-mobile: 768px;
 }
 
 [data-theme="dark"] {
@@ -206,7 +209,7 @@ p {
 
     .hero-image img {
         width: 100%;
-        max-width: 600px;
+        max-width: var(--max-width-mobile);
         height: auto;
         display: block;
     }
@@ -527,4 +530,181 @@ footer {
 
 #toggle-theme:hover {
     background: var(--text-color-muted);
+}
+
+
+
+/*Responsives Mobile Design*/
+@media (max-width: 768px) {
+    /*Schriften im Mobile definieren*/
+    h1 {
+        font-size: clamp(2.5rem, 8vw, 120px); /* 40px -> 120px */
+    }
+
+    h2 {
+        font-size: clamp(1.85rem, 5vw, 48px);  /* 30px -> 48px */
+    }
+
+    h3 {
+        font-size: clamp(1.4rem, 3.5vw, 36px); /* 22px -> 36px */
+    }
+
+    h4 {
+        font-size: clamp(1.2rem, 2.5vw, 30px); /* 19px -> 30px */
+    }
+
+    h5 {
+        font-size: clamp(1rem, 2vw, 25px);     /* 16px -> 25px */
+    }
+
+    h6 {
+        font-size: clamp(0.875rem, 1.5vw, 18px); /* 14px -> 18px */
+    }
+
+    p {
+        font-size: clamp(1rem, 1.2vw, 20px);   /* 16px -> 20px */
+    }
+
+    .a-link {
+        font-size: clamp(1rem, 1.2vw, 20px);   /* 16px -> 20px */
+    }
+
+    /*Button definieren*/
+    .button-detail {
+        padding: 10px;
+        font-size: clamp(1rem, 1.2vw, 20px);   /* 16px -> 20px */
+    }
+
+    /*Navigation*/
+    .hauptnav {
+        display: flex;
+        flex-direction: row;            /* Bleibt nebeneinander! */
+        justify-content: space-between; /* Logo ganz links, Links ganz rechts */
+        align-items: center;
+        padding: 40px 20px;            /* Weniger Rand oben/unten/seitlich */
+        gap: 10px;
+
+            img {
+                width: 65px;                    /* Auf Handys statt 100px nur 65px */
+                height: auto;
+            }
+
+        ul {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;                      /* Kleinerer Abstand zwischen den Wörtern */
+            margin: 0;
+            padding: 0;
+        }
+
+        ul li a {
+            font-size: 0.8rem;              /* Etwas kleinere Schrift, damit alles passt */
+            letter-spacing: 0.02em;
+        }
+    }
+
+
+    /*INDEX*/
+    /*Hero Section*/
+    .hero-section {
+        padding: 40px 20px;
+    }
+
+    /*Roter Banner mit Spezifikationen*/
+    .spezifikationen-banner {
+        padding: 40px 20px;
+
+            .spezifikationen-container {
+                gap: 20px;
+                display: flex;
+                flex-direction: column;
+            }
+    }
+
+    /*Section Produktdetails*/
+    #produktdetails {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 20px;
+    }
+
+    /*15 Funktionen*/
+    .article-funktionen {
+        padding: 40px 20px;
+    }
+    .section-spalten-funtionen {
+        flex-direction: column;
+    }
+
+    .section-ready {
+    padding: 40px 20px;
+    }
+
+
+    span.werkzeug-nummer {
+        margin-right: 10px;
+    }
+
+
+
+    /*ÜBER MICH & IMPRESSUM*/
+    .hero-section-impressum {
+        padding: 40px 20px;
+
+        .hero-container-impressum {
+            flex-direction: column;
+        }
+    }
+
+    #linie-impressum {
+        margin: 40px 20px;
+    }
+
+    .impressum {
+        padding: 40px 20px;
+        margin: 0;
+    }
+
+    .impressum-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+}
+
+
+    /*KONTAKT*/
+    .hero-container-kontakt {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+
+    /*FOOTER*/
+    footer {
+        padding:40px 20px;
+        margin-top: 40px;
+
+        .footer-content {
+            display: grid; /* erstellt 2 Spalten */
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+
+            p.footer {
+                grid-column: 1;
+                justify-self: start;
+            }
+            a.footer {
+                grid-column: 2;
+                justify-self: end;
+            }
+        }
+    }
+
+    #toggle-theme {
+        justify-self: start; /* Verhindert, dass er in die Breite gezogen wird */
+        padding: 10px;
+        font-size: clamp(1rem, 1.2vw, 20px);   /* 16px -> 20px */
+    }
 }
