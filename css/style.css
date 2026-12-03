@@ -240,7 +240,6 @@ p {
 .linie-rot {
     border: none;
     height: 2px;
-    height: 2px;
     background-color: var(--color-primary);
     margin: 20px 0;
 }
@@ -280,64 +279,42 @@ p {
 
 /*Produktdetails mit aufklappbaren Inhalten*/
 .section-produktdetails {
-    max-width: var(--global-max-width);
     width: 100%;
     padding: 50px 100px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
 
-    summary { /*Inhalt von hier: https://css-tricks.com/using-styling-the-details-element/*/
-        font-family: var(--titel-font);
-        color: var(--text-color-light);
-        font-size: 30px;
-        font-weight: 500; /*Medium*/
-
-        position: relative;         /* Pin the custom marker to the container */
-        anchor-name: --summary;  /* Register summary as an anchor element */
-
-        &::marker {
-            content: "";
-        }
-        &::before,
-        &::after { /*Dropdown Pfeil*/
-            /*Dimensionen*/
-            content: "";
-            border-block-start: 3px var(--color-primary);
-            height: 0;
-            width: 1rem;
-
-            /* Positions the lines */
-            inset-block-start: 50%;
-            inset-inline-end: 0;
-
-            /* Anchor the shape to the summary */
-            position: absolute;
-            position-anchor: --summary;
-            position-area: top right;
-        }
-
-        /* Rotate just the ::after line to create a "+"" shape */
-        &::after {
-            transform: rotate(90deg);
-            transform-origin: 50%;
-        }
+    & div:nth-of-type(2) {
+        width: 100%;
+        max-width: 600px; /* Begrenzung der Breite des zweiten Divs */
     }
 
-    /* Rotate the line when open */
-    details[open] summary::after {
-        transform: rotate(0deg);
-    }
-
-    details, open {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        border-block-end: 1px solid #000;
+    /* Light styling for presentation */
+    details {
+        border-block-end: 2px solid var(--color-primary);
         margin-block: .5rem;
         padding-block: .5rem;
+
+
+        summary {
+            font-family: var(--titel-font);
+            color: var(--text-color-light);
+            font-size: 30px;
+            font-weight: 500; /*Medium*/
+
+
+            &::marker {
+                content: "+ "; /*Marker = plus*/
+                color: var(--color-primary);
+            }
+        }
     }
+
+    details[open] summary::marker {
+        content: "– "; /*Marker = minus wenn offen*/
     }
+}
+
 
 /*schwarzer Banner - 15 Funktionen*/
 .article-funktionen {
@@ -414,6 +391,7 @@ span.werkzeug-nummer {
 .hero-section-impressum {
     padding: 100px;
     overflow: hidden; /* Verhindert horizontales Scrollen bei grossen Screens */
+}
 
 .hero-container-impressum {
     margin: 0 auto;
@@ -434,7 +412,6 @@ span.werkzeug-nummer {
 
 .impressum-grid {
     display: grid;
-    display: grid;
     grid-template-columns: repeat(3, 1fr); /*3 Spalten nebeneinander & gleiche Breite*/
     gap: 40px;
     align-items: start;
@@ -442,8 +419,7 @@ span.werkzeug-nummer {
 
 .bild-lara {
     width: 100%;
-    height: 500px;
-    aspect-ratio: 4 / 5; /* optional statt fixer Höhe */
+    aspect-ratio: 5 / 4; /* statt fixer Höhe */
     object-fit: cover;
     object-position: center;
     border-radius: 30px;
